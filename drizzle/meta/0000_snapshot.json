@@ -1,0 +1,919 @@
+{
+  "version": "6",
+  "dialect": "sqlite",
+  "id": "51138429-2e8d-4a1b-ae12-e22063b2fd99",
+  "prevId": "00000000-0000-0000-0000-000000000000",
+  "tables": {
+    "clinicas": {
+      "name": "clinicas",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "nombre": {
+          "name": "nombre",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "slug": {
+          "name": "slug",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "direccion": {
+          "name": "direccion",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "telefono": {
+          "name": "telefono",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "timezone": {
+          "name": "timezone",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "'America/Argentina/Buenos_Aires'"
+        },
+        "activa": {
+          "name": "activa",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "(unixepoch())"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "(unixepoch())"
+        }
+      },
+      "indexes": {
+        "clinicas_slug_uidx": {
+          "name": "clinicas_slug_uidx",
+          "columns": [
+            "slug"
+          ],
+          "isUnique": true
+        },
+        "clinicas_activa_idx": {
+          "name": "clinicas_activa_idx",
+          "columns": [
+            "activa"
+          ],
+          "isUnique": false
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {}
+    },
+    "notas_clinicas": {
+      "name": "notas_clinicas",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "clinica_id": {
+          "name": "clinica_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "paciente_id": {
+          "name": "paciente_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "turno_id": {
+          "name": "turno_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "profesional_id": {
+          "name": "profesional_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "contenido": {
+          "name": "contenido",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "diagnostico": {
+          "name": "diagnostico",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "indicaciones_paciente": {
+          "name": "indicaciones_paciente",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "(unixepoch())"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "(unixepoch())"
+        }
+      },
+      "indexes": {
+        "notas_clinicas_clinica_paciente_fecha_idx": {
+          "name": "notas_clinicas_clinica_paciente_fecha_idx",
+          "columns": [
+            "clinica_id",
+            "paciente_id",
+            "created_at"
+          ],
+          "isUnique": false
+        },
+        "notas_clinicas_turno_idx": {
+          "name": "notas_clinicas_turno_idx",
+          "columns": [
+            "turno_id"
+          ],
+          "isUnique": false
+        },
+        "notas_clinicas_clinica_profesional_idx": {
+          "name": "notas_clinicas_clinica_profesional_idx",
+          "columns": [
+            "clinica_id",
+            "profesional_id"
+          ],
+          "isUnique": false
+        }
+      },
+      "foreignKeys": {
+        "notas_clinicas_clinica_id_clinicas_id_fk": {
+          "name": "notas_clinicas_clinica_id_clinicas_id_fk",
+          "tableFrom": "notas_clinicas",
+          "tableTo": "clinicas",
+          "columnsFrom": [
+            "clinica_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "notas_clinicas_paciente_id_pacientes_id_fk": {
+          "name": "notas_clinicas_paciente_id_pacientes_id_fk",
+          "tableFrom": "notas_clinicas",
+          "tableTo": "pacientes",
+          "columnsFrom": [
+            "paciente_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "notas_clinicas_turno_id_turnos_id_fk": {
+          "name": "notas_clinicas_turno_id_turnos_id_fk",
+          "tableFrom": "notas_clinicas",
+          "tableTo": "turnos",
+          "columnsFrom": [
+            "turno_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
+        },
+        "notas_clinicas_profesional_id_usuarios_id_fk": {
+          "name": "notas_clinicas_profesional_id_usuarios_id_fk",
+          "tableFrom": "notas_clinicas",
+          "tableTo": "usuarios",
+          "columnsFrom": [
+            "profesional_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {}
+    },
+    "pacientes": {
+      "name": "pacientes",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "clinica_id": {
+          "name": "clinica_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "nombre": {
+          "name": "nombre",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "apellido": {
+          "name": "apellido",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "dni": {
+          "name": "dni",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "telefono": {
+          "name": "telefono",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "email": {
+          "name": "email",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "fecha_nacimiento": {
+          "name": "fecha_nacimiento",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "obra_social": {
+          "name": "obra_social",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "numero_afiliado": {
+          "name": "numero_afiliado",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "notas_generales": {
+          "name": "notas_generales",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "(unixepoch())"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "(unixepoch())"
+        }
+      },
+      "indexes": {
+        "pacientes_clinica_dni_uidx": {
+          "name": "pacientes_clinica_dni_uidx",
+          "columns": [
+            "clinica_id",
+            "dni"
+          ],
+          "isUnique": true
+        },
+        "pacientes_clinica_apellido_nombre_idx": {
+          "name": "pacientes_clinica_apellido_nombre_idx",
+          "columns": [
+            "clinica_id",
+            "apellido",
+            "nombre"
+          ],
+          "isUnique": false
+        },
+        "pacientes_clinica_telefono_idx": {
+          "name": "pacientes_clinica_telefono_idx",
+          "columns": [
+            "clinica_id",
+            "telefono"
+          ],
+          "isUnique": false
+        }
+      },
+      "foreignKeys": {
+        "pacientes_clinica_id_clinicas_id_fk": {
+          "name": "pacientes_clinica_id_clinicas_id_fk",
+          "tableFrom": "pacientes",
+          "tableTo": "clinicas",
+          "columnsFrom": [
+            "clinica_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {}
+    },
+    "pagos": {
+      "name": "pagos",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "clinica_id": {
+          "name": "clinica_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "turno_id": {
+          "name": "turno_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "monto": {
+          "name": "monto",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "moneda": {
+          "name": "moneda",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "'ARS'"
+        },
+        "proveedor": {
+          "name": "proveedor",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "external_id": {
+          "name": "external_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "estado": {
+          "name": "estado",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "'pendiente'"
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "(unixepoch())"
+        }
+      },
+      "indexes": {
+        "pagos_clinica_turno_idx": {
+          "name": "pagos_clinica_turno_idx",
+          "columns": [
+            "clinica_id",
+            "turno_id"
+          ],
+          "isUnique": false
+        },
+        "pagos_clinica_estado_fecha_idx": {
+          "name": "pagos_clinica_estado_fecha_idx",
+          "columns": [
+            "clinica_id",
+            "estado",
+            "created_at"
+          ],
+          "isUnique": false
+        },
+        "pagos_proveedor_external_id_uidx": {
+          "name": "pagos_proveedor_external_id_uidx",
+          "columns": [
+            "proveedor",
+            "external_id"
+          ],
+          "isUnique": true,
+          "where": "\"pagos\".\"external_id\" IS NOT NULL"
+        }
+      },
+      "foreignKeys": {
+        "pagos_clinica_id_clinicas_id_fk": {
+          "name": "pagos_clinica_id_clinicas_id_fk",
+          "tableFrom": "pagos",
+          "tableTo": "clinicas",
+          "columnsFrom": [
+            "clinica_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "pagos_turno_id_turnos_id_fk": {
+          "name": "pagos_turno_id_turnos_id_fk",
+          "tableFrom": "pagos",
+          "tableTo": "turnos",
+          "columnsFrom": [
+            "turno_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "pagos_monto_pos_chk": {
+          "name": "pagos_monto_pos_chk",
+          "value": "\"pagos\".\"monto\" > 0"
+        },
+        "pagos_moneda_len_chk": {
+          "name": "pagos_moneda_len_chk",
+          "value": "length(\"pagos\".\"moneda\") = 3"
+        },
+        "pagos_proveedor_chk": {
+          "name": "pagos_proveedor_chk",
+          "value": "\"pagos\".\"proveedor\" IN ('mercado_pago', 'efectivo', 'transferencia')"
+        },
+        "pagos_estado_chk": {
+          "name": "pagos_estado_chk",
+          "value": "\"pagos\".\"estado\" IN ('pendiente', 'aprobado', 'rechazado')"
+        }
+      }
+    },
+    "turnos": {
+      "name": "turnos",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "clinica_id": {
+          "name": "clinica_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "paciente_id": {
+          "name": "paciente_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "profesional_id": {
+          "name": "profesional_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "fecha_hora_inicio": {
+          "name": "fecha_hora_inicio",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "fecha_hora_fin": {
+          "name": "fecha_hora_fin",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "duracion_minutos": {
+          "name": "duracion_minutos",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "estado": {
+          "name": "estado",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "'pendiente'"
+        },
+        "modalidad": {
+          "name": "modalidad",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "'presencial'"
+        },
+        "motivo_consulta": {
+          "name": "motivo_consulta",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "recordatorio_enviado": {
+          "name": "recordatorio_enviado",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": false
+        },
+        "senia_requerida": {
+          "name": "senia_requerida",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "estado_pago": {
+          "name": "estado_pago",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "'no_aplica'"
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "(unixepoch())"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "(unixepoch())"
+        }
+      },
+      "indexes": {
+        "turnos_agenda_idx": {
+          "name": "turnos_agenda_idx",
+          "columns": [
+            "clinica_id",
+            "profesional_id",
+            "fecha_hora_inicio"
+          ],
+          "isUnique": false
+        },
+        "turnos_profesional_inicio_activo_uidx": {
+          "name": "turnos_profesional_inicio_activo_uidx",
+          "columns": [
+            "clinica_id",
+            "profesional_id",
+            "fecha_hora_inicio"
+          ],
+          "isUnique": true,
+          "where": "\"turnos\".\"estado\" != 'cancelado'"
+        },
+        "turnos_clinica_paciente_idx": {
+          "name": "turnos_clinica_paciente_idx",
+          "columns": [
+            "clinica_id",
+            "paciente_id"
+          ],
+          "isUnique": false
+        },
+        "turnos_clinica_estado_inicio_idx": {
+          "name": "turnos_clinica_estado_inicio_idx",
+          "columns": [
+            "clinica_id",
+            "estado",
+            "fecha_hora_inicio"
+          ],
+          "isUnique": false
+        },
+        "turnos_recordatorios_idx": {
+          "name": "turnos_recordatorios_idx",
+          "columns": [
+            "recordatorio_enviado",
+            "estado",
+            "fecha_hora_inicio"
+          ],
+          "isUnique": false
+        }
+      },
+      "foreignKeys": {
+        "turnos_clinica_id_clinicas_id_fk": {
+          "name": "turnos_clinica_id_clinicas_id_fk",
+          "tableFrom": "turnos",
+          "tableTo": "clinicas",
+          "columnsFrom": [
+            "clinica_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "turnos_paciente_id_pacientes_id_fk": {
+          "name": "turnos_paciente_id_pacientes_id_fk",
+          "tableFrom": "turnos",
+          "tableTo": "pacientes",
+          "columnsFrom": [
+            "paciente_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "turnos_profesional_id_usuarios_id_fk": {
+          "name": "turnos_profesional_id_usuarios_id_fk",
+          "tableFrom": "turnos",
+          "tableTo": "usuarios",
+          "columnsFrom": [
+            "profesional_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "turnos_duracion_pos_chk": {
+          "name": "turnos_duracion_pos_chk",
+          "value": "\"turnos\".\"duracion_minutos\" > 0"
+        },
+        "turnos_rango_valido_chk": {
+          "name": "turnos_rango_valido_chk",
+          "value": "\"turnos\".\"fecha_hora_fin\" > \"turnos\".\"fecha_hora_inicio\""
+        },
+        "turnos_senia_no_neg_chk": {
+          "name": "turnos_senia_no_neg_chk",
+          "value": "\"turnos\".\"senia_requerida\" IS NULL OR \"turnos\".\"senia_requerida\" >= 0"
+        },
+        "turnos_estado_chk": {
+          "name": "turnos_estado_chk",
+          "value": "\"turnos\".\"estado\" IN ('pendiente', 'confirmado', 'en_sala', 'en_consulta', 'completado', 'cancelado', 'ausente')"
+        },
+        "turnos_modalidad_chk": {
+          "name": "turnos_modalidad_chk",
+          "value": "\"turnos\".\"modalidad\" IN ('presencial', 'telemedicina')"
+        },
+        "turnos_estado_pago_chk": {
+          "name": "turnos_estado_pago_chk",
+          "value": "\"turnos\".\"estado_pago\" IN ('no_aplica', 'pendiente', 'pagado', 'reembolsado')"
+        }
+      }
+    },
+    "usuarios": {
+      "name": "usuarios",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "clinica_id": {
+          "name": "clinica_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "nombre": {
+          "name": "nombre",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "email": {
+          "name": "email",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "password_hash": {
+          "name": "password_hash",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "rol": {
+          "name": "rol",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "'medico'"
+        },
+        "especialidad": {
+          "name": "especialidad",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "activo": {
+          "name": "activo",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "(unixepoch())"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "(unixepoch())"
+        }
+      },
+      "indexes": {
+        "usuarios_email_uidx": {
+          "name": "usuarios_email_uidx",
+          "columns": [
+            "email"
+          ],
+          "isUnique": true
+        },
+        "usuarios_clinica_idx": {
+          "name": "usuarios_clinica_idx",
+          "columns": [
+            "clinica_id"
+          ],
+          "isUnique": false
+        },
+        "usuarios_clinica_rol_activo_idx": {
+          "name": "usuarios_clinica_rol_activo_idx",
+          "columns": [
+            "clinica_id",
+            "rol",
+            "activo"
+          ],
+          "isUnique": false
+        }
+      },
+      "foreignKeys": {
+        "usuarios_clinica_id_clinicas_id_fk": {
+          "name": "usuarios_clinica_id_clinicas_id_fk",
+          "tableFrom": "usuarios",
+          "tableTo": "clinicas",
+          "columnsFrom": [
+            "clinica_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "usuarios_rol_chk": {
+          "name": "usuarios_rol_chk",
+          "value": "\"usuarios\".\"rol\" IN ('admin', 'medico', 'recepcionista')"
+        }
+      }
+    }
+  },
+  "views": {},
+  "enums": {},
+  "_meta": {
+    "schemas": {},
+    "tables": {},
+    "columns": {}
+  },
+  "internal": {
+    "indexes": {}
+  }
+}
