@@ -1,0 +1,14 @@
+# Dependencias
+node_modules/
+
+# Variables de entorno y secretos: NUNCA subir al repo
+.env
+.env.local
+.dev.vars
+
+# Wrangler / D1 local
+.wrangler/
+
+# Build / logs
+dist/
+*.log
