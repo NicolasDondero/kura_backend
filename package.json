@@ -1,0 +1,27 @@
+{
+  "name": "kura-backend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Backend y esquema de base de datos (Cloudflare D1 + Drizzle ORM) para Kura",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate:local": "wrangler d1 migrations apply DB --local",
+    "db:migrate:dev": "wrangler d1 migrations apply DB --remote --env dev",
+    "db:migrate:prod": "wrangler d1 migrations apply DB --remote",
+    "db:seed:local": "wrangler d1 execute DB --local --file=./db/seed.sql",
+    "db:seed:dev": "wrangler d1 execute DB --remote --env dev --file=./db/seed.sql",
+    "db:studio": "drizzle-kit studio"
+  },
+  "dependencies": {
+    "drizzle-orm": "^0.45.3"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20260501.0",
+    "@types/node": "^22.0.0",
+    "drizzle-kit": "^0.31.10",
+    "typescript": "^5.9.3",
+    "wrangler": "^4.177.0"
+  }
+}

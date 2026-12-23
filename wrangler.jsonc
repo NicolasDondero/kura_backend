@@ -1,0 +1,32 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "kura-backend",
+  "compatibility_date": "2026-12-23",
+
+  // En la rama `db` solo gestionamos migraciones de D1.
+  // El entrypoint `main` (Hono Worker) se agrega en la rama `api-rest`.
+
+  // Entorno por defecto / producción
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "kura-db",
+      "database_id": "6c9f843c-bf1f-42b3-a57d-f791a3fbe5d9",
+      "migrations_dir": "drizzle"
+    }
+  ],
+
+  // Entorno de desarrollo separado (plan gratuito D1 permite hasta 10 bases)
+  "env": {
+    "dev": {
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "kura-db-dev",
+          "database_id": "0d01666a-8f6b-438e-97c6-5001b667a33d",
+          "migrations_dir": "drizzle"
+        }
+      ]
+    }
+  }
+}
