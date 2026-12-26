@@ -3,6 +3,7 @@ import { OpenAPIHono } from '@hono/zod-openapi';
 import { cors } from 'hono/cors';
 import { HTTPException } from 'hono/http-exception';
 import { createDb } from './db';
+import { authRoutes } from './routes/auth.routes';
 import { saludRoutes } from './routes/salud.routes';
 import type { AppEnv } from './types';
 import { ApiError, buildErrorBody } from './utils/errors';
@@ -29,6 +30,13 @@ export const app = new OpenAPIHono<AppEnv>({
       );
     }
   },
+});
+
+// Esquema de seguridad para el botón "Authorize" en Swagger UI
+app.openAPIRegistry.registerComponent('securitySchemes', 'bearerAuth', {
+  type: 'http',
+  scheme: 'bearer',
+  bearerFormat: 'JWT',
 });
 
 // Request ID + log estructurado JSON
@@ -75,6 +83,7 @@ app.use('/api/*', async (c, next) => {
 
 // Rutas bajo /api
 app.route('/api', saludRoutes);
+app.route('/api/auth', authRoutes);
 
 // Especificación OpenAPI 3.1 y Swagger UI
 app.doc('/api/openapi.json', {
@@ -84,11 +93,10 @@ app.doc('/api/openapi.json', {
     version: '0.2.0',
     description:
       'API multi-tenant de gestión de turnos, cobro de señas e Historia Clínica Electrónica simple.\n\n' +
+      '**Cómo probar endpoints protegidos:** hacé `POST /api/auth/register` o `POST /api/auth/login`, copiá el `token` y cargalo en **Authorize**.\n\n' +
       'Formato de error homogéneo: `{ "ok": false, "error": { "codigo": "...", "mensaje": "..." } }`.',
   },
-  servers: [
-    { url: '/', description: 'Entorno actual' },
-  ],
+  servers: [{ url: '/', description: 'Entorno actual' }],
 });
 
 app.get('/api/docs', swaggerUI({ url: '/api/openapi.json' }));

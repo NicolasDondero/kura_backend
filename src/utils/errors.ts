@@ -48,3 +48,19 @@ export function buildErrorBody(
         : { codigo, mensaje },
   };
 }
+
+/**
+ * Detecta violaciones de `UNIQUE constraint` en Cloudflare D1 / SQLite.
+ */
+export function isUniqueConstraintError(err: unknown, fragment?: string): boolean {
+  const parts: string[] = [];
+  if (err instanceof Error) {
+    parts.push(err.message);
+    if (err.cause instanceof Error) parts.push(err.cause.message);
+  } else {
+    parts.push(String(err));
+  }
+  const combined = parts.join(' | ');
+  if (!/UNIQUE constraint failed/i.test(combined)) return false;
+  return fragment ? combined.includes(fragment) : true;
+}

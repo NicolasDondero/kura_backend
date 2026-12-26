@@ -11,10 +11,10 @@
     "cf-typegen": "wrangler types",
     "typecheck": "tsc --noEmit",
     "db:generate": "drizzle-kit generate",
-    "db:migrate:local": "wrangler d1 migrations apply DB --local",
+    "db:migrate:local": "wrangler d1 migrations apply DB --local --env dev",
     "db:migrate:dev": "wrangler d1 migrations apply DB --remote --env dev",
     "db:migrate:prod": "wrangler d1 migrations apply DB --remote",
-    "db:seed:local": "wrangler d1 execute DB --local --file=./db/seed.sql",
+    "db:seed:local": "wrangler d1 execute DB --local --env dev --file=./db/seed.sql",
     "db:seed:dev": "wrangler d1 execute DB --remote --env dev --file=./db/seed.sql",
     "db:studio": "drizzle-kit studio"
   },
