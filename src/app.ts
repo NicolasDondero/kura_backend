@@ -6,6 +6,7 @@ import { createDb } from './db';
 import { authRoutes } from './routes/auth.routes';
 import { pacientesRoutes } from './routes/pacientes.routes';
 import { saludRoutes } from './routes/salud.routes';
+import { turnosRoutes } from './routes/turnos.routes';
 import { usuariosRoutes } from './routes/usuarios.routes';
 import type { AppEnv } from './types';
 import { ApiError, buildErrorBody } from './utils/errors';
@@ -88,6 +89,7 @@ app.route('/api', saludRoutes);
 app.route('/api/auth', authRoutes);
 app.route('/api/usuarios', usuariosRoutes);
 app.route('/api/pacientes', pacientesRoutes);
+app.route('/api/turnos', turnosRoutes);
 
 // Especificación OpenAPI 3.1 y Swagger UI
 app.doc('/api/openapi.json', {
