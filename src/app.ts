@@ -4,6 +4,7 @@ import { cors } from 'hono/cors';
 import { HTTPException } from 'hono/http-exception';
 import { createDb } from './db';
 import { authRoutes } from './routes/auth.routes';
+import { pacientesRoutes } from './routes/pacientes.routes';
 import { saludRoutes } from './routes/salud.routes';
 import { usuariosRoutes } from './routes/usuarios.routes';
 import type { AppEnv } from './types';
@@ -86,6 +87,7 @@ app.use('/api/*', async (c, next) => {
 app.route('/api', saludRoutes);
 app.route('/api/auth', authRoutes);
 app.route('/api/usuarios', usuariosRoutes);
+app.route('/api/pacientes', pacientesRoutes);
 
 // Especificación OpenAPI 3.1 y Swagger UI
 app.doc('/api/openapi.json', {
