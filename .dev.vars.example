@@ -1,0 +1,4 @@
+# Copiar a `.dev.vars` para desarrollo local (NUNCA subir `.dev.vars` al repo).
+# Generar un secreto seguro:
+#   node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+JWT_SECRET=reemplazar_por_un_secreto_largo_y_aleatorio
